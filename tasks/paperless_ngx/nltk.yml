@@ -8,6 +8,19 @@
     group: "{{ paperless_ngx_system_group }}"
     mode: "750"
 
+- name: Create NLTK data subdirectories
+  become: true
+  ansible.builtin.file:
+    path: "{{ paperless_ngx_conf_nltk_dir }}/{{ item }}"
+    state: directory
+    owner: "{{ paperless_ngx_system_user }}"
+    group: "{{ paperless_ngx_system_group }}"
+    mode: "0750"
+  loop:
+    - stemmers
+    - corpora
+    - tokenizers
+
 - name: Download NLTK data to NLTK dir
   become: true
   become_user: "{{ paperless_ngx_system_user }}"
